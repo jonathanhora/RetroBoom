@@ -28,7 +28,7 @@ h1, h2 { font-family: "Chakra Petch", sans-serif; font-weight: 600; text-wrap: b
 h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -0.01em; }
 h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.005em; }
 h3 { font-size: 16px; font-weight: 500; margin: 0; }
-p { margin: 16px 0 0; color: var(--muted); max-width: 34em; }
+p { margin: 16px 0 0; color: var(--muted); max-width: 34em; text-wrap: pretty; } /* evita palavra sozinha na última linha */
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 html.night :focus-visible, .sky-sec :focus-visible, body.at-top .nav :focus-visible, .foot :focus-visible { outline-color: var(--lilas); }
@@ -118,9 +118,7 @@ input[type=email][aria-invalid="true"] { box-shadow: inset 0 0 0 2px #b3261e; }
 .card { position: relative; margin: 0; }
 .card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--panel); border-radius: 16px; }
 .card:nth-child(odd) img { aspect-ratio: 3 / 2; }
-.lvl { position: absolute; z-index: 1; top: 14px; left: 14px; padding: 6px 8px; background: #120d2e; color: #f4f1ff; font: 600 12px/1 "Chakra Petch", sans-serif; }
 .card figcaption { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; color: var(--ink); }
-.g-note { margin-top: 8px; font-size: 13px; }
 .tag { flex: none; padding: 6px 8px; background: #120d2e; color: #b8aee6; font: 600 12px/1 "Chakra Petch", sans-serif; }
 @media (min-width: 861px) {
   /* sem pin do GSAP: a seção é alta e o conteúdo fica grudado na tela com position: sticky (CSS puro, não sai do lugar) */

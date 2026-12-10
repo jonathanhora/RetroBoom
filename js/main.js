@@ -15,6 +15,13 @@ try {
   return;
 }
 const $ = (s) => document.querySelector(s);
+// sem palavra sozinha na última linha: a última palavra de cada texto fica presa à anterior
+document.querySelectorAll('h1, h2, p, figcaption, dd').forEach((el) => {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let last = null, n;
+  while ((n = w.nextNode())) if (n.data.trim()) last = n;
+  if (last) last.data = last.data.replace(/\s+(\S+\s*)$/, ' $1');
+});
 const canvas = $('#c'), visor = $('#visor');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- cena ---------- */
