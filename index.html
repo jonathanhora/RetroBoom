@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retro Boom — pré-venda</title>
+    <meta
+      name="claude:search"
+      content="Página de pré-venda da Retro Boom, uma caixa de som cilíndrica com controles de videogame de 16 bits no topo. A caixa em 3D acompanha o scroll entre as seções de controles, som, modo jogo, bateria, acabamentos e ficha técnica, e os botões dela tocam música chiptune. Fundo cinza de plástico de console, roxo e lilás."
+    />
+    <meta
+      name="description"
+      content="Retro Boom é uma caixa de som Bluetooth com controles de videogame no topo. Reserve na pré-venda."
+    />
+    <meta property="og:title" content="Retro Boom — pré-venda" />
+    <meta
+      property="og:description"
+      content="A caixa de som com cara de controle de 16 bits."
+    />
+    <meta property="og:image" content="assets/og-image.png" />
+    <link rel="icon" href="assets/marca.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Press+Start+2P&family=Chakra+Petch:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body class="at-top">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+    <div class="boot" id="boot" role="status">
+      <canvas
+        class="boot-sprite"
+        data-sprite="caixa"
+        aria-hidden="true"
+      ></canvas>
+      <p id="load">Carregando</p>
+      <div class="boot-bar" aria-hidden="true"><i></i></div>
+    </div>
+
+    <header class="nav">
+      <a class="logo" href="#hero"
+        ><img src="assets/marca.svg" width="28" height="28" alt="" />Retro
+        Boom</a
+      >
+      <nav aria-label="Seções">
+        <a href="#controles">Controles</a>
+        <a href="#som">Som</a>
+        <a href="#bateria">Bateria</a>
+        <a href="#casa">Na casa</a>
+        <a href="#cores">Cores</a>
+        <a href="#ficha">Ficha técnica</a>
+      </nav>
+      <a class="btn btn-pri btn-sm" href="#prevenda">Reservar</a>
+    </header>
+
+    <main>
+      <section id="hero" class="sec sky-sec">
+        <canvas class="sky" data-pixel="sky" aria-hidden="true"></canvas>
+        <div class="copy">
+          <h1>
+            <span class="ln">A caixa de som com</span>
+            <span class="ln">cara de controle</span>
+            <span class="ln">de 16 bits</span>
+          </h1>
+          <p class="lead">
+            O direcional muda o volume e a faixa. Os quatro botões tocam, trocam
+            o modo e conectam o celular. Ela já está em pré-venda.
+          </p>
+          <div class="ctas">
+            <a class="btn btn-pri" href="#prevenda">Reservar a minha</a>
+            <button
+              class="btn btn-sec"
+              id="demoBtn"
+              type="button"
+              aria-pressed="false"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path id="demoIco" d="M7 5l12 7-12 7z" />
+              </svg>
+              <span id="demoTxt">Play</span>
+            </button>
+          </div>
+          <p class="hint">
+            Os botões do topo da caixa funcionam. Clique neles.
+          </p>
+        </div>
+        <div class="hud" aria-hidden="true">
+          <span>1P</span>
+          <span
+            ><canvas class="hud-note" data-sprite="nota"></canvas
+            ><b id="pontos">000000</b></span
+          >
+          <span>Bateria <i class="hud-bat"></i> 30h</span>
+        </div>
+      </section>
+
+      <section id="controles" class="sec ctl">
+        <div class="copy ctl-wrap">
+          <div class="ctl-head">
+            <h2>Todos os controles ficam no topo</h2>
+            <p>
+              Quem cresceu com um controle na mão acha cada botão sem olhar.
+            </p>
+            <p class="try">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M9 11V5a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4 15.5a2 2 0 0 1 3-2.6L9 15"
+                /></svg
+              ><span class="t-hover"
+                >Passe o mouse num botão da caixa ou use Tab. Clique para
+                testar.</span
+              ><span class="t-touch"
+                >Toque nos botões da caixa para testar.</span
+              >
+            </p>
+          </div>
+          <ul class="keys">
+            <li data-act="up" class="l" tabindex="0">
+              <span class="kicon pad" aria-hidden="true"></span>
+              <div>
+                <h3>Volume +</h3>
+                <p>Seta de cima do direcional. Aumenta o volume.</p>
+              </div>
+            </li>
+            <li data-act="left" class="l" tabindex="0">
+              <span class="kicon pad" aria-hidden="true"></span>
+              <div>
+                <h3>Faixa anterior</h3>
+                <p>Seta da esquerda. Volta para a faixa anterior.</p>
+              </div>
+            </li>
+            <li data-act="down" class="l" tabindex="0">
+              <span class="kicon pad" aria-hidden="true"></span>
+              <div>
+                <h3>Volume −</h3>
+                <p>Seta de baixo. Diminui o volume.</p>
+              </div>
+            </li>
+            <li data-act="right" class="l" tabindex="0">
+              <span class="kicon pad" aria-hidden="true"></span>
+              <div>
+                <h3>Próxima faixa</h3>
+                <p>Seta da direita. Avança para a próxima faixa.</p>
+              </div>
+            </li>
+            <li data-act="mode" tabindex="0">
+              <span
+                class="kicon"
+                style="background: var(--btn-b)"
+                aria-hidden="true"
+              ></span>
+              <div>
+                <h3>Modo</h3>
+                <p>Alterna entre Música e Jogo.</p>
+              </div>
+            </li>
+            <li data-act="play" tabindex="0">
+              <span
+                class="kicon"
+                style="background: var(--btn-a)"
+                aria-hidden="true"
+              ></span>
+              <div>
+                <h3>Play e pausa</h3>
+                <p>Toca e pausa a música.</p>
+              </div>
+            </li>
+            <li data-act="bt" tabindex="0">
+              <span
+                class="kicon"
+                style="background: var(--btn-c)"
+                aria-hidden="true"
+              ></span>
+              <div>
+                <h3>Bluetooth</h3>
+                <p>Pareia o celular. O LED pisca até conectar.</p>
+              </div>
+            </li>
+            <li data-act="power" tabindex="0">
+              <span
+                class="kicon"
+                style="background: var(--btn-d)"
+                aria-hidden="true"
+              ></span>
+              <div>
+                <h3>Liga e desliga</h3>
+                <p>Desliga a caixa e apaga o LED.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="visor" id="visor" aria-live="polite">
+            Ligada, faixa 1, volume 6, modo Música
+          </p>
+        </div>
+      </section>
+
+      <section id="som" class="sec">
+        <div class="copy">
+          <h2>Dois alto-falantes de 5&nbsp;W em estéreo</h2>
+          <p>
+            Os alto-falantes de 45 mm respondem de 120 Hz a 15 kHz. O tecido
+            cobre a caixa inteira, da faixa prateada até a base.
+          </p>
+          <dl class="figs">
+            <div>
+              <dt>Potência</dt>
+              <dd>5 W × 2</dd>
+            </div>
+            <div>
+              <dt>Frequência</dt>
+              <dd>120 Hz a 15 kHz</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="jogo" class="sec right">
+        <canvas class="stars" data-pixel="stars" aria-hidden="true"></canvas>
+        <div class="copy">
+          <h2>No modo Jogo, o som chega junto com a imagem</h2>
+          <p>
+            Pelo adaptador 2.4G ou pelo cabo USB, a caixa toca praticamente sem
+            atraso. Pelo Bluetooth 5.3, ela se conecta ao celular.
+          </p>
+          <p class="muted">
+            Música e Jogo se alternam com um toque no botão Modo.
+          </p>
+        </div>
+      </section>
+
+      <section id="bateria" class="sec">
+        <div class="copy">
+          <div class="pbar" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p class="big"><span id="horas">30</span> h</p>
+          <h2>de música longe da tomada</h2>
+          <p>
+            A bateria de 2000 mAh recarrega em 3 a 5 horas. Para carregar, é só
+            apoiar a caixa na base, sem cabo. A base também amplia o sinal do
+            2.4G e guarda o adaptador USB-C.
+          </p>
+        </div>
+      </section>
+
+      <section id="casa" class="sec gallery">
+        <div class="g-stick">
+          <div class="g-head">
+            <h2>Feita para ficar à vista</h2>
+            <p>
+              Os cinco acabamentos em casa: na estante, na cozinha, na varanda e
+              no setup.
+            </p>
+            <p class="muted g-note">Imagens ilustrativas geradas por IA.</p>
+          </div>
+          <div
+            class="float"
+            id="rail"
+            tabindex="0"
+            aria-label="Fotos da Retro Boom em uso"
+          >
+            <div class="col col-l">
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">01</span
+                ><img
+                  src="assets/amigos.webp"
+                  loading="lazy"
+                  alt="Três amigos comendo pizza no sofá à noite, com a caixa Retro Boom Clássica na mesa de centro"
+                />
+                <figcaption>
+                  <span class="tag">Clássico</span>Noite de pizza com os amigos
+                </figcaption>
+              </figure>
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">03</span
+                ><img
+                  src="assets/noturno.webp"
+                  loading="lazy"
+                  alt="A caixa Retro Boom Noturna numa bancada de pedra escura, ao lado de uma caneca de café"
+                />
+                <figcaption>
+                  <span class="tag">Noturno</span>Na bancada da cozinha, à noite
+                </figcaption>
+              </figure>
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">05</span
+                ><img
+                  src="assets/quatro-cores.webp"
+                  loading="lazy"
+                  alt="A caixa Retro Boom Quatro Cores numa mesa de varanda, ao lado de um copo de limonada"
+                />
+                <figcaption>
+                  <span class="tag">Quatro Cores</span>Na varanda, num dia de
+                  sol
+                </figcaption>
+              </figure>
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">07</span
+                ><img
+                  src="assets/maos.webp"
+                  loading="lazy"
+                  alt="Mãos segurando a caixa Retro Boom, com o polegar no direcional"
+                />
+                <figcaption>
+                  <span class="tag">Clássico</span>O direcional fica onde o
+                  polegar cai
+                </figcaption>
+              </figure>
+            </div>
+            <div class="col col-r">
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">02</span
+                ><img
+                  src="assets/estante.webp"
+                  loading="lazy"
+                  alt="A caixa Retro Boom Clássica numa estante de madeira, ao lado de discos e plantas"
+                />
+                <figcaption>
+                  <span class="tag">Clássico</span>Na estante, entre os discos
+                </figcaption>
+              </figure>
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">04</span
+                ><img
+                  src="assets/lilas.webp"
+                  loading="lazy"
+                  alt="A caixa Retro Boom Lilás numa mesa clara, ao lado de um vaso de flores secas"
+                />
+                <figcaption>
+                  <span class="tag">Lilás</span>Na escrivaninha do quarto
+                </figcaption>
+              </figure>
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">06</span
+                ><img
+                  src="assets/turbo.webp"
+                  loading="lazy"
+                  alt="A caixa Retro Boom Turbo numa mesa escura, entre um fone de ouvido e um teclado"
+                />
+                <figcaption>
+                  <span class="tag">Turbo</span>No setup, ao lado do teclado
+                </figcaption>
+              </figure>
+              <figure class="card">
+                <span class="lvl" aria-hidden="true">08</span
+                ><img
+                  src="assets/mesa.webp"
+                  loading="lazy"
+                  alt="Pessoa jogando no computador, com a caixa Retro Boom ao lado do monitor"
+                />
+                <figcaption>
+                  <span class="tag">Clássico</span>Ao lado do monitor, no fim do
+                  dia
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cores" class="sec stage-sec">
+        <canvas class="stage" data-pixel="stage" aria-hidden="true"></canvas>
+        <div class="copy">
+          <h2>Cinco acabamentos</h2>
+          <p>
+            Três seguem o roxo e o lilás do controle clássico. Os outros dois
+            têm os botões em azul, verde, vermelho e amarelo.
+          </p>
+          <div class="sw" role="group" aria-label="Acabamento">
+            <button type="button" data-c="0" aria-pressed="true">
+              <i style="background: #4a3496"></i
+              ><span
+                ><b>Clássico</b
+                ><small>Tecido roxo, botões lilás e roxos</small></span
+              >
+            </button>
+            <button type="button" data-c="1" aria-pressed="false">
+              <i style="background: #3a3360"></i
+              ><span
+                ><b>Noturno</b
+                ><small>Faixa grafite e tecido roxo escuro</small></span
+              >
+            </button>
+            <button type="button" data-c="2" aria-pressed="false">
+              <i style="background: #b3a6ea"></i
+              ><span><b>Lilás</b><small>Tecido lilás e tampa roxa</small></span>
+            </button>
+            <button type="button" data-c="3" aria-pressed="false">
+              <i
+                style="
+                  background: conic-gradient(
+                    #2f5fd0 0 25%,
+                    #d8343a 0 50%,
+                    #f0c419 0 75%,
+                    #2f9e4f 0
+                  );
+                "
+              ></i
+              ><span
+                ><b>Quatro Cores</b
+                ><small>Tecido cinza e botões coloridos</small></span
+              >
+            </button>
+            <button type="button" data-c="4" aria-pressed="false">
+              <i style="background: #2c2b31"></i
+              ><span
+                ><b>Turbo</b
+                ><small>Tecido grafite e botões coloridos</small></span
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ficha" class="sec">
+        <div class="copy wide">
+          <h2>Ficha técnica</h2>
+          <dl class="spec">
+            <dt>Potência</dt>
+            <dd>5 W × 2, estéreo 2.0</dd>
+            <dt>Resposta de frequência</dt>
+            <dd>120 Hz a 15 kHz</dd>
+            <dt>Alto-falantes</dt>
+            <dd>45,3 × 45,3 × 26 mm</dd>
+            <dt>Formato de áudio</dt>
+            <dd>SBC</dd>
+            <dt>Modos de som</dt>
+            <dd>Música e Jogo</dd>
+            <dt>Conexão</dt>
+            <dd>Bluetooth 5.3, 2.4G sem fio e USB com fio</dd>
+            <dt>Latência</dt>
+            <dd>Praticamente zero no 2.4G e no USB</dd>
+            <dt>Bateria</dt>
+            <dd>2000 mAh, íon-lítio</dd>
+            <dt>Autonomia</dt>
+            <dd>Até 30 h</dd>
+            <dt>Recarga</dt>
+            <dd>3 a 5 h, pela base sem fio</dd>
+            <dt>Base</dt>
+            <dd>80 × 80 × 16,4 mm, 87 g</dd>
+            <dt>Tamanho</dt>
+            <dd>Ø 8,8 × 12 cm</dd>
+            <dt>Peso</dt>
+            <dd>450 g</dd>
+            <dt>Na caixa</dt>
+            <dd>
+              Caixa de som, base de carregamento, adaptador 2.4G, cabo e manual
+            </dd>
+          </dl>
+        </div>
+      </section>
+
+      <section id="prevenda" class="sec right">
+        <div class="copy">
+          <h2>Reserve a sua na pré-venda</h2>
+          <p>
+            Deixe seu e-mail e mandamos o link de compra quando o primeiro lote
+            abrir.
+          </p>
+          <p class="price">R$ 349</p>
+          <p class="muted">Preço de exemplo</p>
+          <form id="f" novalidate>
+            <label for="email">Seu e-mail</label>
+            <div class="row">
+              <input
+                id="email"
+                type="email"
+                required
+                placeholder="voce@email.com"
+                autocomplete="email"
+                aria-describedby="ok"
+              />
+              <button class="btn btn-pri" type="submit">Reservar</button>
+            </div>
+            <p id="ok" class="ok" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <canvas class="foot-land" data-pixel="land" aria-hidden="true"></canvas>
+      <div class="foot-in">
+        <div class="foot-top">
+          <div class="foot-cta">
+            <p class="continue">Continue?</p>
+            <h2>A pré-venda ainda está aberta</h2>
+            <a class="btn foot-btn" href="#prevenda">Reservar a minha</a>
+          </div>
+        </div>
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <a class="logo" href="#hero"
+              ><img src="assets/marca.svg" width="28" height="28" alt="" />Retro
+              Boom</a
+            >
+            <p>
+              Caixa de som Bluetooth com os controles de um videogame de 16 bits
+              no topo.
+            </p>
+          </div>
+          <nav class="foot-nav" aria-label="Rodapé">
+            <h3>Produto</h3>
+            <a href="#controles">Controles</a>
+            <a href="#som">Som</a>
+            <a href="#bateria">Bateria</a>
+            <a href="#cores">Acabamentos</a>
+            <a href="#ficha">Ficha técnica</a>
+          </nav>
+          <nav class="foot-nav" aria-label="Pré-venda">
+            <h3>Pré-venda</h3>
+            <a href="#prevenda">Reservar</a>
+            <a href="#casa">Fotos</a>
+            <a href="#hero">Ouvir a demo</a>
+          </nav>
+        </div>
+        <div class="foot-bar">
+          <span>© 2026 Retro Boom. Imagens ilustrativas geradas por IA.</span>
+          <a class="top-btn" href="#hero"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 19V5M5 12l7-7 7 7" /></svg
+            >Voltar ao topo</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/pixel.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
